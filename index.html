@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSD I Gyakorlóportál / Übungsportal</title>
+    <!-- Google Fonts és FontAwesome ikonok beimportálása -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #004b7c;
+            --light-blue: #007bb5;
+            --accent-orange: #e06d00;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigáció */
+        .navbar {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .lang-btn {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(224, 109, 0, 0.3);
+        }
+
+        .lang-btn:hover {
+            background-color: #c25e00;
+            transform: scale(1.05);
+        }
+
+        /* Fejléc (Hero) */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Tartalom tároló */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-orange);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Információs kártya */
+        .info-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            border-left: 6px solid var(--light-blue);
+        }
+
+        .info-card p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* Mintafeladatok rács */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--primary-blue);
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom-color: var(--accent-orange);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--light-blue);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .card .btn-link {
+            display: inline-block;
+            background: var(--bg-color);
+            color: var(--primary-blue);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card:hover .btn-link {
+            background: var(--accent-orange);
+            color: var(--white);
+        }
+
+        /* Interaktív kvíz rész */
+        .quiz-section {
+            background: linear-gradient(135deg, #ffffff 0%, #e6f2f8 100%);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .reading-text {
+            background: var(--white);
+            padding: 20px;
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 5px;
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .options label {
+            display: block;
+            background: var(--white);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+        }
+
+        .options label:hover {
+            border-color: var(--light-blue);
+            background: #f0f8ff;
+        }
+
+        .options input {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+
+        .check-btn {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .check-btn:hover {
+            background-color: var(--light-blue);
+        }
+
+        #quiz-result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigáció -->
+    <nav class="navbar">
+        <h2><i class="fa-solid fa-graduation-cap"></i> DSD I</h2>
+        <button class="lang-btn" id="langToggleBtn" onclick="toggleLanguage()">🇩🇪 Váltás németre</button>
+    </nav>
+
+    <!-- Fejléc -->
+    <header class="hero">
+        <h1 class="bilingual" data-hu="DSD Gyakorlóportál" data-de="DSD Übungsportal">DSD Gyakorlóportál</h1>
+        <p class="bilingual" 
+           data-hu="Felkészülés a Kultuszminiszteri Konferencia Német Nyelvi Diplomájára (DSD I - A2/B1 szint)." 
+           data-de="Vorbereitung auf das Deutsche Sprachdiplom der Kultusministerkonferenz (DSD I - Niveaustufen A2/B1).">
+           Felkészülés a Kultuszminiszteri Konferencia Német Nyelvi Diplomájára (DSD I - A2/B1 szint).
+        </p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Információs szekció -->
+        <section class="info-card">
+            <h2 class="bilingual section-title" data-hu="Mi az a DSD?" data-de="Was ist das DSD?">Mi az a DSD?</h2>
+            <p class="bilingual" 
+               data-hu="<i class='fa-solid fa-circle-info'></i> A Német Nyelvi Diploma (DSD) vizsgái a Közös Európai Referenciakeret (KER) szintjein alapulnak. A Külföldi Iskolák Központi Igazgatósága (ZfA) fejleszti őket." 
+               data-de="<i class='fa-solid fa-circle-info'></i> Die Prüfungen zum Deutschen Sprachdiplom (DSD) orientieren sich an den Kompetenzstufen des Gemeinsamen europäischen Referenzrahmens für Sprachen (GeR). Sie werden von der ZfA entwickelt.">
+               <i class='fa-solid fa-circle-info'></i> A Német Nyelvi Diploma (DSD) vizsgái a Közös Európai Referenciakeret (KER) szintjein alapulnak. A Külföldi Iskolák Központi Igazgatósága (ZfA) fejleszti őket.
+            </p>
+            <p class="bilingual" 
+               data-hu="A DSD I vizsga feladatai olvasásértést (Leseverstehen), hallásutáni értést (Hörverstehen), valamint írásbeli és szóbeli kommunikációt foglalnak magukba." 
+               data-de="Die Aufgaben der DSD I-Prüfung umfassen Leseverstehen, Hörverstehen sowie Schriftliche und Mündliche Kommunikation.">
+               A DSD I vizsga feladatai olvasásértést (Leseverstehen), hallásutáni értést (Hörverstehen), valamint írásbeli és szóbeli kommunikációt foglalnak magukba.
+            </p>
+        </section>
+
+        <!-- Mintafeladatok (Modellsätze 1-8) -->
+        <h2 class="bilingual section-title" data-hu="Hivatalos Mintafeladatok (1-8)" data-de="Offizielle Modellsätze (1-8)">Hivatalos Mintafeladatok (1-8)</h2>
+        <p class="bilingual" style="text-align:center; margin-bottom: 30px;"
+           data-hu="Itt találhatók a hivatalos ZfA mintafeladatok, amikkel megismerheted a vizsga felépítését." 
+           data-de="Hier finden Sie die offiziellen ZfA-Modellsätze, um das Prüfungsformat kennenzulernen.">
+           Itt találhatók a hivatalos ZfA mintafeladatok, amikkel megismerheted a vizsga felépítését.
+        </p>
+
+        <div class="grid" id="modellsatze-grid">
+            <!-- A kártyákat JavaScript generálja, hogy rövidebb legyen a kód -->
+        </div>
+
+        <!-- Interaktív Kvíz -->
+        <section class="quiz-section" style="margin-top: 50px;">
+            <h2 class="bilingual section-title" data-hu="Interaktív Gyakorlat: Olvasásértés" data-de="Interaktive Übung: Leseverstehen">Interaktív Gyakorlat: Olvasásértés</h2>
+            
+            <h3 class="bilingual" data-hu="Olvasd el a szöveget, majd válaszolj a kérdésre!" data-de="Lies den Text und beantworte die Frage!" style="margin-bottom: 15px;">
+                Olvasd el a szöveget, majd válaszolj a kérdésre!
+            </h3>
+            
+            <div class="reading-text">
+                "Hallo! Ich bin Lukas. Ich besuche die 9. Klasse eines Gymnasiums. Nach der Schule mache ich zuerst meine Hausaufgaben. Wenn ich fertig bin, spiele ich oft mit meinem Hund Max im Garten oder treffe meine Freunde zum Fußballspielen im Park."
+            </div>
+
+            <p style="font-weight: bold; margin-bottom: 15px; font-size: 1.2rem;">
+                Was macht Lukas normalerweise sofort nach der Schule?
+            </p>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="quiz" value="a"> 
+                    <span class="bilingual" data-hu="A) Focizik a barátaival a parkban." data-de="A) Er spielt Fußball mit Freunden im Park.">A) Focizik a barátaival a parkban.</span>
+                </label>
+                <label>
+                    <input type="radio" name="quiz" value="b"> 
+                    <span class="bilingual" data-hu="B) A kutyájával játszik a kertben." data-de="B) Er spielt mit seinem Hund im Garten.">B) A kutyájával játszik a kertben.</span>
+                </label>
+                <label>
+                    <input type="radio" name="quiz" value="c"> 
+                    <span class="bilingual" data-hu="C) Megcsinálja a házi feladatát." data-de="C) Er macht seine Hausaufgaben.">C) Megcsinálja a házi feladatát.</span>
+                </label>
+            </div>
+
+            <button class="check-btn bilingual" onclick="checkAnswer()" data-hu="Válasz ellenőrzése <i class='fa-solid fa-check'></i>" data-de="Antwort prüfen <i class='fa-solid fa-check'></i>">
+                Válasz ellenőrzése <i class='fa-solid fa-check'></i>
+            </button>
+
+            <div id="quiz-result"></div>
+        </section>
+
+    </div>
+
+    <!-- Lábléc -->
+    <footer>
+        <p class="bilingual" 
+           data-hu="Készült az auslandsschulwesen.de adatai alapján | DSD Gyakorló" 
+           data-de="Erstellt auf Basis der Daten von auslandsschulwesen.de | DSD Übungsportal">
+           Készült az auslandsschulwesen.de adatai alapján | DSD Gyakorló
+        </p>
+    </footer>
+
+    <!-- JavaScript az interaktivitáshoz -->
+    <script>
+        let currentLang = 'hu'; // Alapértelmezett nyelv
+
+        // Mintafeladat kártyák generálása
+        const grid = document.getElementById('modellsatze-grid');
+        const zfaLink = "https://www.auslandsschulwesen.de/DE/Deutsch-lernen/DSD/DSD-I/dsd-i_modellsaetze.html";
+        
+        for (let i = 1; i <= 8; i++) {
+            grid.innerHTML += `
+                <a href="${zfaLink}" target="_blank" class="card">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <h3 class="bilingual" data-hu="${i}. Mintafeladat" data-de="Modellsatz Nr. ${i}">${i}. Mintafeladat</h3>
+                    <span class="btn-link bilingual" data-hu="Letöltés a ZfA-ról" data-de="Download (ZfA)">Letöltés a ZfA-ról</span>
+                </a>
+            `;
+        }
+
+        // Nyelvváltó funkció
+        function toggleLanguage() {
+            currentLang = currentLang === 'hu' ? 'de' : 'hu';
+            document.documentElement.lang = currentLang;
+            
+            // Frissítjük a gomb szövegét
+            const btn = document.getElementById('langToggleBtn');
+            btn.innerHTML = currentLang === 'hu' ? '🇩🇪 Váltás németre' : '🇭🇺 Váltás magyarra';
+
+            // Frissítjük az összes 'bilingual' osztályú elemet
+            const elements = document.querySelectorAll('.bilingual');
+            elements.forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+
+            // Tisztítjuk a kvíz eredményt nyelvváltáskor
+            document.getElementById('quiz-result').innerHTML = '';
+        }
+
+        // Kvíz ellenőrző logika
+        function checkAnswer() {
+            const selected = document.querySelector('input[name="quiz"]:checked');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            if (!selected) {
+                resultDiv.innerHTML = currentLang === 'hu' 
+                    ? '<span style="color:#e06d00;"><i class="fa-solid fa-triangle-exclamation"></i> Kérlek, válassz egy opciót!</span>' 
+                    : '<span style="color:#e06d00;"><i class="fa-solid fa-triangle-exclamation"></i> Bitte wähle eine Option aus!</span>';
+                return;
+            }
+            
+            if (selected.value === 'c') {
+                resultDiv.innerHTML = currentLang === 'hu' 
+                    ? '<span style="color:#2e7d32;"><i class="fa-solid fa-circle-check"></i> Helyes válasz! Ügyes vagy! Zuerst macht er die Hausaufgaben.</span>' 
+                    : '<span style="color:#2e7d32;"><i class="fa-solid fa-circle-check"></i> Richtig! Gut gemacht! Zuerst macht er die Hausaufgaben.</span>';
+            } else {
+                resultDiv.innerHTML = currentLang === 'hu' 
+                    ? '<span style="color:#d32f2f;"><i class="fa-solid fa-circle-xmark"></i> Helytelen válasz, próbáld újra! Olvasd el figyelmesen a "zuerst" szót.</span>' 
+                    : '<span style="color:#d32f2f;"><i class="fa-solid fa-circle-xmark"></i> Falsche Antwort, versuche es noch einmal! Achte auf das Wort "zuerst".</span>';
+            }
+        }
+    </script>
+</body>
+</html>
